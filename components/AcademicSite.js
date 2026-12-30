@@ -407,6 +407,8 @@ export function AcademicSite() {
         @media(min-width:641px){.mbtn{display:none!important}.mpnl{display:none!important}}
         .xlnk{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--fm);font-size:.72rem;letter-spacing:.02em;color:var(--acc);text-decoration:none;border:1px solid var(--acc);border-radius:3px;padding:.18rem .5rem;white-space:nowrap;transition:background .2s,color .2s}
         .xlnk:hover{background:var(--acc);color:#fff}
+        .portret{float:right;width:176px;height:176px;border-radius:50%;object-fit:cover;border:1px solid var(--bdr);margin:0 0 1rem 2rem;shape-outside:circle(50%)}
+        @media(max-width:640px){.portret{float:none;display:block;width:112px;height:112px;margin:0 0 1.25rem}}
         .lshort{display:none}
         @media(max-width:1020px){.lfull{display:none}.lshort{display:inline}}
         @media(max-width:380px){.xlnk{padding:.15rem .35rem;font-size:.68rem}}
@@ -451,6 +453,8 @@ export function AcademicSite() {
 
       {/* Hero */}
       <Sec style={{ paddingTop: "4rem", paddingBottom: "2rem" }}>
+        <img className="portret" src="/cosmin-popa.jpg" width={176} height={176}
+          alt={lang === "ro" ? "Portret Cosmin-Gabriel Popa" : "Portrait of Cosmin-Gabriel Popa"} />
         <h1 style={{ ...S.head, fontSize: "2.4rem", fontWeight: 700, color: "var(--fg)", marginBottom: "0.4rem", letterSpacing: "-0.02em", lineHeight: 1.2 }}>{c.hero.title}</h1>
         <p style={{ ...S.mono, fontSize: "0.9rem", color: "var(--acc)", marginBottom: "0.25rem" }}>{c.hero.subtitle}</p>
         <p style={{ fontSize: "0.9rem", color: "var(--fg-ter)", marginBottom: "1.5rem" }}>{c.hero.affiliation}</p>
