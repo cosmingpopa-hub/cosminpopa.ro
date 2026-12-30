@@ -17,25 +17,33 @@ const LANG_COPY = {
   },
 };
 
-export function generateMetadata({ params }) {
-  const copy = LANG_COPY[params.lang];
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ lang: 'ro' }, { lang: 'en' }];
+}
+
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  const copy = LANG_COPY[lang];
   if (!copy) {
     return {};
   }
 
   return {
-    title: `${copy.title} (${params.lang.toUpperCase()})`,
+    title: `${copy.title} (${lang.toUpperCase()})`,
     description: copy.subtitle,
   };
 }
 
-export default function BlogLangPage({ params }) {
-  const copy = LANG_COPY[params.lang];
+export default async function BlogLangPage({ params }) {
+  const { lang } = await params;
+  const copy = LANG_COPY[lang];
   if (!copy) {
     notFound();
   }
 
-  const posts = getPostsByLang(params.lang);
+  const posts = getPostsByLang(lang);
 
   return (
     <main style={{ maxWidth: 760, margin: '0 auto', padding: '3rem 1.5rem' }}>
@@ -61,7 +69,7 @@ export default function BlogLangPage({ params }) {
               {post.date}
             </p>
             <p style={{ color: 'var(--fg-sec)', marginBottom: '0.9rem' }}>{post.summary}</p>
-            <Link href={`/blog/${params.lang}/${post.slug}`} style={{ color: 'var(--acc)', fontFamily: 'var(--fm)', fontSize: '0.85rem' }}>
+            <Link href={`/blog/${lang}/${post.slug}`} style={{ color: 'var(--acc)', fontFamily: 'var(--fm)', fontSize: '0.85rem' }}>
               {copy.read}
             </Link>
           </article>

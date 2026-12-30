@@ -1,5 +1,6 @@
 'use client';
 import { useState } from "react";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import Link from "next/link";
 
 const t = {
@@ -400,7 +401,6 @@ export function AcademicSite() {
   return (
     <div style={{ fontFamily: "var(--fb)", color: "var(--fg)", backgroundColor: "var(--bg)", minHeight: "100vh", lineHeight: 1.7 }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
         :root{--bg:#FAFAF8;--fg:#1a1a2e;--fg-sec:#555566;--fg-ter:#888899;--acc:#2d4a7a;--accl:#e8eef6;--bdr:#e0e0dd;--fh:'Crimson Pro',Georgia,serif;--fb:'Source Sans 3','Source Sans Pro',-apple-system,sans-serif;--fm:'JetBrains Mono','Fira Code',monospace;--tagbg:#f0eeeb;--tagfg:#555566}
         *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}::selection{background:var(--accl);color:var(--acc)}
         @media(max-width:640px){.dsk{display:none!important}.mbtn{display:flex!important}.hero-title{font-size:1.8rem!important}.section-pad{padding:2rem 1rem!important}}
@@ -665,6 +665,9 @@ export function AcademicSite() {
         <span style={{ ...S.mono, fontSize: "0.75rem", color: "var(--fg-ter)" }}>{c.footer.copy}</span>
         <span style={{ ...S.mono, fontSize: "0.75rem", color: "var(--fg-ter)" }}>{c.footer.builtWith}</span>
         <a href="/privacy" style={{ ...S.mono, fontSize: "0.75rem", color: "var(--fg-ter)", textDecoration: "none", borderBottom: "1px dashed var(--bdr)" }}>GDPR & Cookies</a>
+        <CookieSettingsButton style={{ ...S.mono, fontSize: "0.75rem", color: "var(--fg-ter)", background: "none", border: "none", borderBottom: "1px dashed var(--bdr)", padding: 0, cursor: "pointer" }}>
+          {lang === "ro" ? "Setări cookies" : "Cookie settings"}
+        </CookieSettingsButton>
       </footer>
     </div>
   );

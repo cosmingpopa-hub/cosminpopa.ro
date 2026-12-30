@@ -1,3 +1,5 @@
+import { CookieSettingsButton } from '@/components/CookieConsent';
+
 export const metadata = {
   title: 'GDPR & Privacy Policy',
   description: 'Privacy policy and GDPR compliance information for cosminpopa.ro',
@@ -11,7 +13,7 @@ export default function PrivacyPage() {
       <h1 style={{ fontFamily: 'var(--fh)', fontSize: '2rem', fontWeight: 700, marginTop: '2rem', marginBottom: '1rem' }}>
         Politica de confiden&#x21B;ialitate &amp; GDPR
       </h1>
-      <p style={{ color: 'var(--fg-ter)', fontFamily: 'var(--fm)', fontSize: '0.8rem', marginBottom: '2rem' }}>Ultima actualizare: 8 aprilie 2026</p>
+      <p style={{ color: 'var(--fg-ter)', fontFamily: 'var(--fm)', fontSize: '0.8rem', marginBottom: '2rem' }}>Ultima actualizare: 30 decembrie 2026</p>
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>1. Operator de date</h2>
       <p style={{ color: 'var(--fg-sec)', marginBottom: '1rem' }}>
@@ -31,7 +33,7 @@ export default function PrivacyPage() {
       <p style={{ color: 'var(--fg-sec)', marginBottom: '1rem' }}>
         Folosim un singur tip de cookie: <strong>Google Analytics</strong> (cookie de analiz&#x103;, ter&#x21B; parte).
         Acest cookie se activeaz&#x103; <strong>numai dup&#x103; ce accepta&#x21B;i</strong> bannerul de cookies.
-        Dac&#x103; refuza&#x21B;i, nu se instaleaz&#x103; niciun cookie &#x219;i nicio dat&#x103; nu este colectat&#x103;.
+        Dac&#x103; refuza&#x21B;i, nu se instaleaz&#x103; niciun cookie de analiz&#x103;. Alegerea dumneavoastr&#x103; se p&#x103;streaz&#x103; local, &#x00ee;n browser.
       </p>
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>4. Drepturile dumneavoastr&#x103; (GDPR)</h2>
@@ -43,7 +45,7 @@ export default function PrivacyPage() {
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>5. Retragerea consim&#x21B;&#x103;m&#x00e2;ntului</h2>
       <p style={{ color: 'var(--fg-sec)', marginBottom: '1rem' }}>
-        Pute&#x21B;i retrage consim&#x21B;&#x103;m&#x00e2;ntul oric&#x00e2;nd &#x219;terg&#x00e2;nd cookies din browser sau contact&#x00e2;ndu-ne la adresa de email de mai sus.
+        Pute&#x21B;i retrage sau modifica acordul oric&#x00e2;nd, din <CookieSettingsButton style={{ color: 'var(--acc)', background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', padding: 0 }}>Set&#x103;ri cookies</CookieSettingsButton>. La refuz, cookie-urile Google Analytics sunt &#x219;terse.
       </p>
 
       <hr style={{ border: 'none', borderTop: '1px solid var(--bdr)', margin: '2rem 0' }} />
@@ -51,7 +53,7 @@ export default function PrivacyPage() {
       <h1 style={{ fontFamily: 'var(--fh)', fontSize: '2rem', fontWeight: 700, marginBottom: '1rem' }}>
         Privacy Policy &amp; GDPR
       </h1>
-      <p style={{ color: 'var(--fg-ter)', fontFamily: 'var(--fm)', fontSize: '0.8rem', marginBottom: '2rem' }}>Last updated: April 8, 2026</p>
+      <p style={{ color: 'var(--fg-ter)', fontFamily: 'var(--fm)', fontSize: '0.8rem', marginBottom: '2rem' }}>Last updated: December 30, 2026</p>
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>1. Data Controller</h2>
       <p style={{ color: 'var(--fg-sec)', marginBottom: '1rem' }}>
@@ -71,7 +73,7 @@ export default function PrivacyPage() {
       <p style={{ color: 'var(--fg-sec)', marginBottom: '1rem' }}>
         We use one type of cookie: <strong>Google Analytics</strong> (third-party analytics cookie).
         This cookie is activated <strong>only after you accept</strong> the cookie banner.
-        If you decline, no cookies are set and no data is collected.
+        If you decline, no analytics cookies are set. Your choice is stored locally in your browser.
       </p>
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>4. Your Rights (GDPR)</h2>
@@ -83,7 +85,7 @@ export default function PrivacyPage() {
 
       <h2 style={{ fontFamily: 'var(--fh)', fontSize: '1.3rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.5rem' }}>5. Withdrawing Consent</h2>
       <p style={{ color: 'var(--fg-sec)', marginBottom: '2rem' }}>
-        You can withdraw consent at any time by clearing cookies from your browser or by contacting us at the email address above.
+        You can withdraw or change your consent at any time in <CookieSettingsButton style={{ color: 'var(--acc)', background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', padding: 0 }}>Cookie settings</CookieSettingsButton>. If you decline, the Google Analytics cookies are deleted.
       </p>
     </main>
   );

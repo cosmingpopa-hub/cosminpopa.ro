@@ -17,12 +17,15 @@ const LANG_COPY = {
   },
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllPostParams();
 }
 
-export function generateMetadata({ params }) {
-  const post = getPostBySlug(params.lang, params.slug);
+export async function generateMetadata({ params }) {
+  const { lang, slug } = await params;
+  const post = getPostBySlug(lang, slug);
   if (!post) {
     return {};
   }
@@ -33,9 +36,10 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function BlogPostPage({ params }) {
-  const copy = LANG_COPY[params.lang];
-  const post = getPostBySlug(params.lang, params.slug);
+export default async function BlogPostPage({ params }) {
+  const { lang, slug } = await params;
+  const copy = LANG_COPY[lang];
+  const post = getPostBySlug(lang, slug);
 
   if (!copy || !post) {
     notFound();
@@ -43,7 +47,7 @@ export default function BlogPostPage({ params }) {
 
   return (
     <main style={{ maxWidth: 760, margin: '0 auto', padding: '3rem 1.5rem' }}>
-      <Link href={`/blog/${params.lang}`} style={{ color: 'var(--acc)', fontFamily: 'var(--fm)', fontSize: '0.85rem' }}>
+      <Link href={`/blog/${lang}`} style={{ color: 'var(--acc)', fontFamily: 'var(--fm)', fontSize: '0.85rem' }}>
         {copy.back}
       </Link>
 

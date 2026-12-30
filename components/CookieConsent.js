@@ -2,6 +2,14 @@
 
 import { useState, useEffect } from 'react';
 
+export function CookieSettingsButton({ children, style }) {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new Event('cookie-consent-open'))} style={style}>
+      {children}
+    </button>
+  );
+}
+
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [lang, setLang] = useState('ro');
@@ -26,11 +34,26 @@ export function CookieConsent() {
     if (!consent) setVisible(true);
     const htmlLang = document.documentElement.lang;
     if (htmlLang === 'en') setLang('en');
+    const reopen = () => setVisible(true);
+    window.addEventListener('cookie-consent-open', reopen);
+    return () => window.removeEventListener('cookie-consent-open', reopen);
   }, []);
 
   const handleChoice = (choice) => {
+    const previous = localStorage.getItem('cookie-consent');
     localStorage.setItem('cookie-consent', choice);
     setVisible(false);
+    if (previous === 'accepted' && choice === 'declined') {
+      // Retragerea acordului: sterge cookie-urile Google Analytics si opreste scriptul
+      const host = window.location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga|^_gid/.test(n)).forEach((n) => {
+        ['', `; domain=${host}`, `; domain=.${host}`].forEach((d) => {
+          document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+        });
+      });
+      window.location.reload();
+      return;
+    }
     window.dispatchEvent(new Event('cookie-consent-change'));
   };
 
